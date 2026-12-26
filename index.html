@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChangelogForge — Raw commits in. A release worth shipping out.</title>
+<meta name="description" content="Turn raw git commits into grouped, versioned, credited release notes. The dark-forge release studio that runs entirely in your browser.">
+<link rel="canonical" href="https://changelog-forge-scorpion21.vercel.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080605">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChangelogForge — Release Engineering Studio">
+<meta property="og:description" content="Paste commits. Get a stamped, versioned release sheet. No account, no tracking.">
+<meta property="og:url" content="https://changelog-forge-scorpion21.vercel.app/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=1200&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChangelogForge — Release Engineering Studio">
+<meta name="twitter:description" content="Paste commits. Get a stamped, versioned release sheet.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the forge</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="topnav">
+  <a class="brand" href="#top" aria-label="ChangelogForge home">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#ff5a1f"/><path d="M14 15h20l-3.2 6.4H27v4.1c4.6.7 7.6 2.9 9 6.5H12c1.4-3.6 4.4-5.8 9-6.5v-4.1h-3.8L14 15Z" fill="#140a05"/><rect x="13" y="35" width="22" height="3.4" fill="#140a05"/></svg>
+    <span>Changelog<em>Forge</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#showcase">The craft</a><a href="#method">Method</a><a href="#intake">Studio</a><a href="#archive">Archive</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="nav-ghost" href="https://github.com/mohanrathodmr/changelog-forge" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn btn-molten btn-nav magnetic" href="#intake">Forge a release</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1600&q=80" alt="" fetchpriority="high">
+    <div class="hero-shade"></div>
+    <canvas id="sparks"></canvas>
+    <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow reveal"><span class="pulse-dot" aria-hidden="true"></span> Release engineering studio · Est. 2026 · Open source, MIT</p>
+    <h1 class="hero-title">
+      <span class="line reveal">Raw commits in.</span>
+      <span class="line reveal d1">A release worth</span>
+      <span class="line reveal d2"><em>shipping</em> out.</span>
+    </h1>
+    <p class="lede reveal d2">Paste your git history. The forge sorts every change, works out the
+    next version — and shows its working — credits every hand, and stamps a release sheet
+    you can ship with a straight face.</p>
+    <div class="hero-ctas reveal d3">
+      <button class="btn btn-molten btn-xl magnetic" id="heroSample" type="button">Run the sample forge <span aria-hidden="true">→</span></button>
+      <a class="btn btn-outline btn-xl magnetic" href="#method">See the method</a>
+    </div>
+    <ul class="hero-meta reveal d3">
+      <li><strong>0</strong> accounts</li><li><strong>0</strong> tracking</li>
+      <li><strong>100%</strong> in your browser</li><li><strong>MIT</strong> licensed</li>
+    </ul>
+  </div>
+
+  <aside class="hero-plate reveal d3" aria-label="Sample run preview">
+    <div class="plate-head"><span>Sample run</span><span class="plate-live">LIVE IN STUDIO ↓</span></div>
+    <p class="plate-project">changelog-forge</p>
+    <p class="plate-version"><span>1.4.2</span><span class="plate-arrow" aria-hidden="true">⟶</span><strong>2.0.0</strong></p>
+    <p class="plate-bump">Major bump · breaking change found</p>
+    <ul class="plate-lines">
+      <li><code>e4f5a6b</code> feat! — drop Node 16 support</li>
+      <li><code>a1b2c3d</code> feat(parser) — git log input</li>
+      <li><code>7c8d9e0</code> fix(editor) — escape preview HTML</li>
+    </ul>
+    <div class="plate-stamp" aria-hidden="true"><span>v2.0.0<br>FORGED</span></div>
+  </aside>
+  <a class="scroll-cue" href="#showcase" aria-label="Scroll to the craft"><span></span>Scroll</a>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Breaking → Major</span><i>✦</i><span>Feature → Minor</span><i>✦</i><span>Fix → Patch</span><i>✦</i>
+    <span>Every hand credited</span><i>✦</i><span>Working shown, always</span><i>✦</i><span>Stamped &amp; shipped</span><i>✦</i>
+    <span>Breaking → Major</span><i>✦</i><span>Feature → Minor</span><i>✦</i><span>Fix → Patch</span><i>✦</i>
+    <span>Every hand credited</span><i>✦</i><span>Working shown, always</span><i>✦</i><span>Stamped &amp; shipped</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ SHOWCASE ============ -->
+<section class="showcase" id="showcase" aria-labelledby="h-showcase">
+  <div class="section-head reveal">
+    <p class="eyebrow">The craft</p>
+    <h2 id="h-showcase">Three strikes of<br>the <em>hammer.</em></h2>
+    <p class="section-sub">No YAML to babysit, no bot to install, no release-day formatting
+    panic. One paste, three strikes, done.</p>
+  </div>
+
+  <article class="craft reveal">
+    <div class="craft-media"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=80" alt="A welder at work, sparks flying off hot metal" loading="lazy"><span class="craft-no">01</span></div>
+    <div class="craft-copy">
+      <p class="craft-kicker">Strike one — Parse</p>
+      <h3>It reads your history the way you wrote it.</h3>
+      <p><code>git log --oneline</code>, full <code>git log</code> blocks, conventional commits with
+      scopes and <code>feat!:</code> bangs, <code>BREAKING CHANGE</code> footers, co-author trailers —
+      or plain lines. Everything lands sorted into six drawers: breaking, features, fixes,
+      performance, docs, chores. Edit, move, or strike any line before it ships.</p>
+      <a class="text-link" href="#intake">Feed the forge →</a>
+    </div>
+  </article>
+
+  <article class="craft flip reveal">
+    <div class="craft-media"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1200&q=80" alt="Rows of well-worn hand tools hanging in a workshop" loading="lazy"><span class="craft-no">02</span></div>
+    <div class="craft-copy">
+      <p class="craft-kicker">Strike two — Decide</p>
+      <h3>The version is worked out. And it shows its working.</h3>
+      <p>Semantic versioning with the pre-1.0 rules as an honest toggle, docs-and-chores
+      behaviour you control, and an explanation trail that cites the exact commits that
+      forced the bump. No mystery majors. No vibes-based versioning.</p>
+      <a class="text-link" href="#semver">Work out your version →</a>
+    </div>
+  </article>
+
+  <article class="craft reveal">
+    <div class="craft-media craft-plate-media" aria-hidden="true">
+      <div class="mini-notes">
+        <p class="mini-title">## [2.0.0] — release notes</p>
+        <p><span class="mini-tag tag-breaking">BREAKING</span> Drop Node 16 support</p>
+        <p><span class="mini-tag tag-feat">ADDED</span> Support git log --oneline input</p>
+        <p><span class="mini-tag tag-fix">FIXED</span> Escape HTML in live preview</p>
+        <p class="mini-credit">Contributors — every hand named.</p>
+      </div>
+      <span class="craft-no">03</span>
+    </div>
+    <div class="craft-copy">
+      <p class="craft-kicker">Strike three — Ship</p>
+      <h3>Stamp it, and the paperwork is already done.</h3>
+      <p>Keep a Changelog, GitHub, or minimal templates with a live proof beside the markdown.
+      A ready-to-paste GitHub release draft, the suggested tag, a breaking-aware ship
+      checklist, and an archive of every release you have forged — kept in your browser only.</p>
+      <a class="text-link" href="#notes">See the notes studio →</a>
+    </div>
+  </article>
+
+  <div class="bento reveal" aria-label="Honest numbers and capabilities">
+    <article class="bento-tile bento-wide">
+      <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.44c-.6-.7-.8-1.62-.5-2.5l.23-.72a2 2 0 0 0-1.81-2.58l-.75-.07a2.43 2.43 0 0 1-1.72-1.04l-.44-.6a2 2 0 0 0-3.42 0l-.44.6a2.43 2.43 0 0 1-1.72 1.04l-.75.07a2 2 0 0 0-1.81 2.58l.23.72c.3.88.1 1.8-.5 2.5L6.09 11.7a2 2 0 0 0 .23 3.02l.6.44c.7.52 1.1 1.32 1.04 2.2l-.07.75a2 2 0 0 0 2.58 1.81l.72-.23c.88-.3 1.8-.1 2.5.5l1.44 1.25a2 2 0 0 0 2.74 0l1.44-1.25c.7-.6 1.62-.8 2.5-.5l.72.23a2 2 0 0 0 2.58-1.81l-.07-.75c-.06-.88.34-1.68 1.04-2.2l.6-.44a2 2 0 0 0 .23-3.02Z"/></svg>
+      <p class="bento-kicker">One paste, four verbs</p>
+      <h3 class="bento-verb">The forge will <em id="verbRotator">parse</em> it.</h3>
+      <p>Parse the history, group the changes, stamp the version, ship the notes —
+      with the working shown at every step.</p>
+    </article>
+    <article class="bento-tile"><strong data-count="7">7</strong><span>studio modules, intake to archive</span></article>
+    <article class="bento-tile"><strong data-count="6">6</strong><span>change drawers, auto-sorted</span></article>
+    <article class="bento-tile"><strong data-count="3">3</strong><span>note templates, live proof beside the markdown</span></article>
+    <article class="bento-tile bento-molten"><strong data-count="0">0</strong><span>servers. Your data never leaves this browser.</span></article>
+    <article class="bento-tile bento-cli">
+      <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
+      <p class="bento-kicker">Also in your terminal</p>
+      <code>git log --oneline | changelog-forge --current 1.4.2</code>
+      <span>A dependency-free Python CLI twin of this studio.</span>
+    </article>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="method" id="method" aria-labelledby="h-method">
+  <div class="section-head reveal">
+    <p class="eyebrow">The method</p>
+    <h2 id="h-method">Versioning you can<br><em>defend</em> in review.</h2>
+    <p class="section-sub">Standard Semantic Versioning + Conventional Commits, documented in
+    <code>docs/METHOD.md</code> — including the limitations. These are the exact rules the forge runs:</p>
+  </div>
+  <div class="rules reveal">
+    <div class="rule"><span class="rule-codes"><code>feat!:</code></span><span class="rule-what">or a <code>BREAKING CHANGE</code> footer</span><span class="bump bump-major">Major</span></div>
+    <div class="rule"><span class="rule-codes"><code>feat:</code></span><span class="rule-what">a new feature lands</span><span class="bump bump-minor">Minor</span></div>
+    <div class="rule"><span class="rule-codes"><code>fix:</code> <code>perf:</code></span><span class="rule-what">a fix or a speed-up</span><span class="bump bump-patch">Patch</span></div>
+    <div class="rule"><span class="rule-codes"><code>docs:</code> <code>chore:</code></span><span class="rule-what">only housekeeping — your call</span><span class="bump bump-choice">Patch or none</span></div>
+  </div>
+  <p class="method-note reveal">Still on <strong>0.x</strong>? Turn on the pre-1.0 rules and breaking changes bump
+  minor, features bump patch — exactly as the SemVer spec describes. Every decision cites its commits in the trail below.</p>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<main id="main" class="studio">
+  <div class="studio-head reveal">
+    <p class="eyebrow">The studio floor</p>
+    <h2>Now, <em>your</em> release.</h2>
+    <nav class="index-nav" aria-label="Studio sections">
+      <a href="#intake"><b>01</b> Intake</a><a href="#board"><b>02</b> Grouping</a>
+      <a href="#semver"><b>03</b> Version</a><a href="#credits"><b>04</b> Credits</a>
+      <a href="#notes"><b>05</b> Notes</a><a href="#export"><b>06</b> Export</a>
+      <a href="#archive"><b>07</b> Archive</a>
+    </nav>
+  </div>
+
+  <section id="intake" class="sheet reveal" aria-labelledby="h-intake">
+    <span class="ghost" aria-hidden="true">01</span>
+    <div class="sheet-head"><span class="no">No. 01</span><h2 id="h-intake">Commit Intake</h2><span class="sheet-tag">Feed the forge</span></div>
+    <p class="hint">Paste <code>git log --oneline</code>, a full <code>git log</code>, conventional commits
+    (<code>feat:</code>, <code>fix(scope):</code>, <code>feat!:</code>, <code>BREAKING CHANGE</code>) — or plain lines, one change per line.</p>
+    <label class="field-label" for="project">Project name <span class="muted">(used in headings &amp; exports)</span></label>
+    <input id="project" type="text" placeholder="e.g. my-library" autocomplete="off">
+    <label class="field-label" for="raw">Commits</label>
+    <textarea id="raw" rows="9" spellcheck="false" placeholder="a1b2c3d feat(parser): support git log --oneline&#10;e4f5a6b fix: escape HTML in preview"></textarea>
+    <div class="row">
+      <button id="parseBtn" class="btn btn-molten magnetic" type="button">Forge it →</button>
+      <button id="sampleBtn" class="btn" type="button">Load sample commits</button>
+      <button id="sampleFullBtn" class="btn" type="button">Sample: full git log</button>
+      <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+      <span id="intakeStatus" class="status" role="status" aria-live="polite"></span>
+    </div>
+    <div id="parseSummary" class="ledger" aria-live="polite"></div>
+  </section>
+
+  <section id="board" class="sheet reveal" aria-labelledby="h-board">
+    <span class="ghost" aria-hidden="true">02</span>
+    <div class="sheet-head"><span class="no">No. 02</span><h2 id="h-board">Grouping Board</h2><span class="sheet-tag">Sort the metal</span></div>
+    <p class="hint">Auto-sorted into drawers. Edit any line, move it to another drawer, or strike it from the release. Excluded lines never reach the notes, the version, or the credits.</p>
+    <div id="boardWrap"></div>
+  </section>
+
+  <section id="semver" class="sheet sheet-split reveal" aria-labelledby="h-semver">
+    <span class="ghost" aria-hidden="true">03</span>
+    <div>
+      <div class="sheet-head"><span class="no">No. 03</span><h2 id="h-semver">Version, Worked Out</h2></div>
+      <label class="field-label" for="currentVersion">Current version</label>
+      <input id="currentVersion" type="text" value="1.4.2" autocomplete="off" inputmode="decimal">
+      <label class="check"><input type="checkbox" id="preOne" checked> Apply pre-1.0 rules
+        <span class="muted">(0.x: breaking → minor, feature → patch)</span></label>
+      <label class="field-label" for="choreBump">If only docs / chores changed</label>
+      <select id="choreBump"><option value="patch">Bump patch</option><option value="none">No bump</option></select>
+      <div id="semverTrail" class="trail"></div>
+    </div>
+    <div class="release-sheet" id="releaseSheet">
+      <p class="rs-kicker">Release sheet</p>
+      <p class="rs-project" id="rsProject">your-project</p>
+      <p class="rs-version"><span id="rsFrom">1.4.2</span> <span class="rs-arrow" aria-hidden="true">⟶</span> <strong id="rsTo">—</strong></p>
+      <p class="rs-bump" id="rsBump">waiting for commits</p>
+      <p class="rs-counts" id="rsCounts"></p>
+      <div class="stamp" id="stamp" aria-hidden="true"><span id="stampText">FORGED</span></div>
+      <div class="stamp-burst" id="stampBurst" aria-hidden="true"></div>
+      <button id="stampBtn" class="btn btn-molten btn-xl magnetic" type="button">Stamp this release</button>
+      <p class="hint small">Stamping presses the version onto the sheet and regenerates the notes below.</p>
+    </div>
+  </section>
+
+  <section id="credits" class="sheet reveal" aria-labelledby="h-credits">
+    <span class="ghost" aria-hidden="true">04</span>
+    <div class="sheet-head"><span class="no">No. 04</span><h2 id="h-credits">Contributor Credits</h2><span class="sheet-tag">Every hand named</span></div>
+    <p class="hint">Authors and <code>Co-authored-by:</code> trailers are counted from full <code>git log</code> input. Oneline input carries no authors — paste a full log to credit people.</p>
+    <div id="creditsWrap"></div>
+    <div class="row"><button id="copyCredits" class="btn" type="button">Copy credits markdown</button></div>
+  </section>
+
+  <section id="notes" class="sheet reveal" aria-labelledby="h-notes">
+    <span class="ghost" aria-hidden="true">05</span>
+    <div class="sheet-head"><span class="no">No. 05</span><h2 id="h-notes">Release Notes</h2><span class="sheet-tag">Proof &amp; press</span></div>
+    <div class="row wrap">
+      <label class="field-label inline" for="template">Template</label>
+      <select id="template">
+        <option value="keepachangelog">Keep a Changelog</option>
+        <option value="github">GitHub release style</option>
+        <option value="minimal">Minimal</option>
+      </select>
+      <button id="regenBtn" class="btn" type="button">Regenerate from board</button>
+      <button id="copyNotes" class="btn" type="button">Copy markdown</button>
+      <button id="dlNotes" class="btn btn-molten" type="button">Download .md</button>
+      <span id="notesStatus" class="status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="editor-grid">
+      <div><label class="field-label" for="notesMd">Markdown</label>
+        <textarea id="notesMd" rows="18" spellcheck="false"></textarea></div>
+      <div><span class="field-label" id="previewLabel">Printed proof</span>
+        <article id="preview" class="preview" aria-labelledby="previewLabel"></article></div>
+    </div>
+  </section>
+
+  <section id="export" class="sheet reveal" aria-labelledby="h-export">
+    <span class="ghost" aria-hidden="true">06</span>
+    <div class="sheet-head"><span class="no">No. 06</span><h2 id="h-export">Release Draft &amp; Checklist</h2><span class="sheet-tag">Out the door</span></div>
+    <div class="export-grid">
+      <div>
+        <p class="field-label">Suggested tag</p>
+        <p class="tag-line"><code id="tagName">v—</code> <button id="copyTag" class="btn btn-small" type="button">Copy</button></p>
+        <p class="field-label">GitHub release draft <span class="muted">(paste into the API, <code>gh</code>, or a script)</span></p>
+        <pre id="draftJson" class="codeblock" tabindex="0"></pre>
+        <div class="row">
+          <button id="copyDraft" class="btn" type="button">Copy draft JSON</button>
+          <button id="dlDraft" class="btn" type="button">Download draft.json</button>
+          <button id="archiveBtn" class="btn btn-molten" type="button">Archive this release</button>
+        </div>
+        <p id="exportStatus" class="status" role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <p class="field-label">Before you ship</p>
+        <div id="checklist"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive" class="sheet reveal" aria-labelledby="h-archive">
+    <span class="ghost" aria-hidden="true">07</span>
+    <div class="sheet-head"><span class="no">No. 07</span><h2 id="h-archive">The Archive</h2><span class="sheet-tag">Back issues</span></div>
+    <div class="row wrap">
+      <label class="field-label inline" for="archiveSearch">Search</label>
+      <input id="archiveSearch" type="search" placeholder="version, project, keyword…">
+      <button id="exportArchive" class="btn" type="button">Export archive JSON</button>
+      <label class="btn file-btn">Import archive JSON<input id="importArchive" type="file" accept="application/json" hidden></label>
+    </div>
+    <div class="chart-grid">
+      <figure><figcaption>Releases per month</figcaption><div id="chartMonths"></div></figure>
+      <figure><figcaption>Current commits by type</figcaption><div id="chartTypes"></div></figure>
+    </div>
+    <div id="archiveList" class="timeline"></div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p class="footer-eyebrow">ChangelogForge — Release Engineering Studio</p>
+  <p class="footer-word" aria-hidden="true">FORGED<span>.</span></p>
+  <p class="footer-copy">Built by <strong>Mohan Rathod</strong> for maintainers who would rather ship than format.
+  Method documented in <code>docs/METHOD.md</code> — every version bump shows its working.</p>
+  <div class="adoption" aria-label="Support and share">
+    <a class="btn btn-molten magnetic" href="https://github.com/mohanrathodmr/changelog-forge" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a>
+    <a class="btn" href="https://github.com/mohanrathodmr/changelog-forge/issues" target="_blank" rel="noopener noreferrer">Feedback / issues</a>
+    <a class="btn" id="shareX" href="#" target="_blank" rel="noopener noreferrer">Share on X</a>
+    <a class="btn" id="shareLi" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="btn" id="shareWa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button class="btn" id="copyLink" type="button">Copy link</button>
+  </div>
+  <p class="privacy">No analytics, no tracking — your data stays in your browser. · Photos via Unsplash.</p>
+</footer>
+
+<script type="module" src="assets/js/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+<script type="module" src="assets/js/ux.js"></script>
+</body>
+</html>
